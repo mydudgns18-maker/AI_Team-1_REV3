@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GenBody Veterinary Symptom Finder</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, "Noto Sans KR", sans-serif;
+        background: #f5f7fa;
+        color: #222;
+        line-height: 1.6;
+    }
+
+    header {
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 25px 20px;
+    }
+
+    .header-inner {
+        max-width: 1100px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+        font-weight: 800;
+        color: #1261a0;
+    }
+
+    .subtitle {
+        color: #666;
+        font-size: 14px;
+    }
+
+    main {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    .hero {
+        background: white;
+        border-radius: 18px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .hero h1 {
+        margin-top: 0;
+        font-size: 30px;
+    }
+
+    .hero p {
+        color: #666;
+    }
+
+    .step {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .step-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .animal-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .animal-btn {
+        flex: 1;
+        min-width: 200px;
+        padding: 25px;
+        border: 2px solid #ddd;
+        border-radius: 15px;
+        background: white;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .animal-btn:hover {
+        border-color: #1261a0;
+    }
+
+    .animal-btn.active {
+        border-color: #1261a0;
+        background: #eef6ff;
+        color: #1261a0;
+    }
+
+    .symptom-group {
+        margin-bottom: 25px;
+    }
+
+    .symptom-group h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+        border-left: 4px solid #1261a0;
+        padding-left: 10px;
+    }
+
+    .symptoms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+    }
+
+    .symptom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .symptom:hover {
+        background: #eef6ff;
+    }
+
+    .symptom input {
+        width: 18px;
+        height: 18px;
+    }
+
+    .action-area {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        border: none;
+        border-radius: 10px;
+        padding: 13px 22px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .result-btn {
+        background: #1261a0;
+        color: white;
+    }
+
+    .reset-btn {
+        background: #e5e7eb;
+        color: #333;
+    }
+
+    .result-summary {
+        background: #eef6ff;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .result-count {
+        font-weight: bold;
+        color: #1261a0;
+    }
+
+    .product-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 15px;
+        transition: 0.2s;
+    }
+
+    .product-card:hover {
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .product-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .product-name {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-left: 5px;
+    }
+
+    .badge-rdt {
+        background: #e8f3ff;
+        color: #1261a0;
+    }
+
+    .badge-fia {
+        background: #f1eaff;
+        color: #7048a8;
+    }
+
+    .disease {
+        font-size: 16px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    .description {
+        color: #666;
+        margin: 8px 0;
+    }
+
+    .match {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .match strong {
+        color: #1261a0;
+    }
+
+    .product-link {
+        display: inline-block;
+        margin-top: 15px;
+        background: #1261a0;
+        color: white;
+        text-decoration: none;
+        padding: 10px 17px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .product-link:hover {
+        background: #0b4c80;
+    }
+
+    .warning {
+        margin-top: 30px;
+        padding: 18px;
+        background: #fff8e6;
+        border: 1px solid #f0d98c;
+        border-radius: 12px;
+        color: #765d17;
+        font-size: 14px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .no-result {
+        padding: 30px;
+        text-align: center;
+        background: white;
+        border-radius: 12px;
+        color: #777;
+    }
+
+    footer {
+        text-align: center;
+        color: #777;
+        font-size: 13px;
+        padding: 30px;
+    }
+
+    @media (max-width: 600px) {
+        .hero h1 {
+            font-size: 24px;
+        }
+
+        .hero,
+        .step {
+            padding: 22px;
+        }
+
+        .product-header {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <div class="logo">GenBody Veterinary</div>
+            <div class="subtitle">반려동물 증상 기반 진단제품 안내</div>
+        </div>
+    </div>
+</header>
+
+
+<main>
+
+    <section class="hero">
+        <h1>우리 아이의 증상과 관련된<br>GenBody 진단제품을 찾아보세요.</h1>
+
+        <p>
+            반려동물의 종류와 현재 나타나는 증상을 선택하면
+            관련 질환 및 GenBody 진단제품을 안내합니다.
+        </p>
+
+        <p>
+            여러 증상을 함께 선택하면 선택한 증상과 연관성이 높은
+            제품이 우선적으로 표시됩니다.
+        </p>
+    </section>
+
+
+    <!-- STEP 1 -->
+    <section class="step">
+
+        <div class="step-title">
+            STEP 1. 반려동물을 선택하세요.
+        </div>
+
+        <div class="animal-buttons">
+
+            <button
+                class="animal-btn"
+                id="dogBtn"
+                onclick="selectAnimal('dog')">
+
+                🐶 개
+            </button>
+
+            <button
+                class="animal-btn"
+                id="catBtn"
+                onclick="selectAnimal('cat')">
+
+                🐱 고양이
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 2 -->
+    <section class="step hidden" id="symptomSection">
+
+        <div class="step-title">
+            STEP 2. 현재 나타나는 증상을 선택하세요.
+        </div>
+
+        <div id="symptomContainer"></div>
+
+        <div class="action-area">
+
+            <button
+                class="result-btn"
+                onclick="showResults()">
+
+                관련 제품 찾기
+            </button>
+
+            <button
+                class="reset-btn"
+                onclick="resetSymptoms()">
+
+                선택 초기화
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 3 -->
+    <section class="step hidden" id="resultSection">
+
+        <div class="step-title">
+            STEP 3. 관련 GenBody 제품
+        </div>
+
+        <div id="resultContainer"></div>
+
+    </section>
+
+
+    <div class="warning">
+
+        <strong>주의사항</strong><br><br>
+
+        본 페이지는 반려동물에게 나타나는 증상과 관련된
+        GenBody 진단제품을 안내하기 위한 참고용 정보입니다.
+        증상만으로 특정 질환을 확진할 수 없으며,
+        실제 진단 및 검사 여부는 수의사의 판단에 따라 결정되어야 합니다.
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    © GenBody Veterinary Diagnostic Products
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   GenBody 공식 제품 URL
+   ========================================================= */
+
+const GENBODY_RDT =
+    "https://www.genbody.co.kr/products/veterinary01";
+
+const GENBODY_FIA =
+    "https://www.genbody.co.kr/products/veterinary02";
+
+
+/* =========================================================
+   증상 데이터
+   ========================================================= */
+
+const symptomGroups = {
+
+    dog: [
+
+        {
+            title: "소화기 증상",
+            symptoms: [
+                ["vomiting", "구토"],
+                ["diarrhea", "설사"],
+                ["bloody_stool", "혈변"],
+                ["poor_appetite", "식욕부진"],
+                ["dehydration", "탈수"],
+                ["mucus_stool", "점액변"]
+            ]
+        },
+
+        {
+            title: "호흡기 증상",
+            symptoms: [
+                ["cough", "기침"],
+                ["runny_nose", "콧물"],
+                ["sneeze", "재채기"],
+                ["difficulty_breathing", "호흡곤란"],
+                ["eye_discharge", "눈 분비물"]
+            ]
+        },
+
+        {
+            title: "전신 증상",
+            symptoms: [
+                ["fever", "발열"],
+                ["lethargy", "무기력"],
+                ["weight_loss", "체중감소"],
+                ["weakness", "쇠약"]
+            ]
+        },
+
+        {
+            title: "피부·알레르기",
+            symptoms: [
+                ["itching", "가려움증"],
+                ["skin_rash", "피부 발진"],
+                ["hair_loss", "탈모"],
+                ["ear_inflammation", "귀 염증"]
+            ]
+        },
+
+        {
+            title: "혈액·순환 관련",
+            symptoms: [
+                ["bleeding", "출혈"],
+                ["nose_bleeding", "코피"],
+                ["exercise_intolerance", "운동불내성"],
+                ["jaundice", "황달"]
+            ]
+        },
+
+        {
+            title: "기타",
+            symptoms: [
+                ["joint_pain", "관절통"],
+                ["abortion", "유산"],
+                ["infertility", "불임"]
+            ]
+        }
+
+    ],
+
+
+    cat: [
+
+        {
+            title: "소화기 증상",
+            symptoms: [
+                ["vomiting", "구토"],
+                ["diarrhea", "설사"],
+                ["bloody_stool", "혈변"],
+                ["poor_appetite", "식욕부진"],
+                ["dehydration", "탈수"]
+            ]
+        },
+
+        {
+            title: "호흡기 증상",
+            symptoms: [
+                ["sneeze", "재채기"],
+                ["runny_nose", "콧물"],
+                ["cough", "기침"],
+                ["difficulty_breathing", "호흡곤란"],
+                ["eye_discharge", "눈 분비물"],
+                ["watery_eyes", "눈물"]
+            ]
+        },
+
+        {
+            title: "구강 증상",
+            symptoms: [
+                ["oral_ulcer", "구강궤양"],
+                ["drooling", "침 흘림"],
+                ["gingivitis", "잇몸 염증"]
+            ]
+        },
+
+        {
+            title: "전신 증상",
+            symptoms: [
+                ["fever", "발열"],
+                ["lethargy", "무기력"],
+                ["weight_loss", "체중감소"],
+                ["poor_condition", "전반적인 상태 저하"]
+            ]
+        },
+
+        {
+            title: "면역·혈액 관련",
+            symptoms: [
+                ["anemia", "빈혈 의심"],
+                ["recurrent_infection", "반복적인 감염"],
+                ["lymph_node", "림프절 비대"],
+                ["stomatitis", "구내염"]
+            ]
+        },
+
+        {
+            title: "기타",
+            symptoms: [
+                ["jaundice", "황달"],
+                ["neurological", "신경계 이상"],
+                ["eye_problem", "안구 이상"]
+            ]
+        }
+
+    ]
+
+};
+
+
+/* =========================================================
+   제품 데이터
+   ========================================================= */
+
+const products = [
+
+    /* ===================== DOG ===================== */
+
+    {
+        animal: "dog",
+        name: "CPV Ag",
+        type: "RDT",
+        disease: "개 파보바이러스 감염증",
+        target: "Canine Parvovirus Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "bloody_stool",
+            "poor_appetite",
+            "dehydration",
+            "fever",
+            "lethargy"
+        ],
+        description:
+            "개의 분변에서 CPV 항원을 정성적으로 검출하는 제품입니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CCV Ag",
+        type: "RDT",
+        disease: "개 코로나바이러스 감염증",
+        target: "Canine Coronavirus Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "poor_appetite",
+            "dehydration",
+            "lethargy"
+        ],
+        description:
+            "개의 분변에서 CCV 항원을 정성적으로 검출하는 제품입니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CCV / CPV Ag",
+        type: "RDT",
+        disease: "개 코로나바이러스 / 파보바이러스 감염",
+        target: "CCV / CPV Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "bloody_stool",
+            "poor_appetite",
+            "dehydration",
+            "lethargy"
+        ],
+        description:
+            "개의 분변에서 CCV 및 CPV 항원을 동시에 정성 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CCV / CPV / Giardia Ag",
+        type: "RDT",
+        disease: "개 소화기 감염질환",
+        target: "CCV / CPV / Giardia Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "bloody_stool",
+            "mucus_stool",
+            "poor_appetite",
+            "dehydration"
+        ],
+        description:
+            "CCV, CPV 및 Giardia 항원을 동시에 확인하는 제품입니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Giardia Ag",
+        type: "RDT",
+        disease: "지아르디아증",
+        target: "Giardia Antigen",
+        symptoms: [
+            "diarrhea",
+            "mucus_stool",
+            "weight_loss",
+            "poor_appetite",
+            "dehydration"
+        ],
+        description:
+            "개의 분변에서 Giardia 항원을 정성적으로 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Rota Ag",
+        type: "RDT",
+        disease: "로타바이러스 감염",
+        target: "Rotavirus Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "dehydration",
+            "poor_appetite"
+        ],
+        description:
+            "개의 분변에서 로타바이러스 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CDV Ag",
+        type: "RDT",
+        disease: "개 디스템퍼",
+        target: "Canine Distemper Virus Antigen",
+        symptoms: [
+            "fever",
+            "cough",
+            "runny_nose",
+            "eye_discharge",
+            "vomiting",
+            "diarrhea",
+            "lethargy",
+            "neurological"
+        ],
+        description:
+            "개의 안구 또는 비강 분비물에서 CDV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CDV / CIV Ag",
+        type: "RDT",
+        disease: "디스템퍼 / 개 인플루엔자",
+        target: "CDV / CIV Antigen",
+        symptoms: [
+            "fever",
+            "cough",
+            "runny_nose",
+            "eye_discharge",
+            "lethargy"
+        ],
+        description:
+            "CDV 및 CIV 항원을 동시에 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CDV / CAV2 Ag",
+        type: "RDT",
+        disease: "디스템퍼 / 아데노바이러스 2형",
+        target: "CDV / CAV2 Antigen",
+        symptoms: [
+            "fever",
+            "cough",
+            "runny_nose",
+            "eye_discharge",
+            "lethargy"
+        ],
+        description:
+            "CDV 및 CAV2 항원을 동시에 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CIV Ag",
+        type: "RDT",
+        disease: "개 인플루엔자",
+        target: "Canine Influenza Virus Antigen",
+        symptoms: [
+            "fever",
+            "cough",
+            "runny_nose",
+            "lethargy",
+            "poor_appetite"
+        ],
+        description:
+            "개의 안구 또는 비강 분비물에서 CIV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CAV2 Ag",
+        type: "RDT",
+        disease: "개 아데노바이러스 2형 감염",
+        target: "Canine Adenovirus Type 2 Antigen",
+        symptoms: [
+            "cough",
+            "runny_nose",
+            "fever",
+            "eye_discharge"
+        ],
+        description:
+            "개의 안구 또는 비강 분비물에서 CAV2 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "ICH Ag",
+        type: "RDT",
+        disease: "개 전염성 간염",
+        target: "Infectious Canine Hepatitis Antigen",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "vomiting",
+            "poor_appetite",
+            "jaundice"
+        ],
+        description:
+            "개의 혈액에서 ICH 관련 항원을 정성적으로 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CHW Ag",
+        type: "RDT",
+        disease: "심장사상충증",
+        target: "Heartworm Antigen",
+        symptoms: [
+            "cough",
+            "difficulty_breathing",
+            "exercise_intolerance",
+            "weight_loss",
+            "lethargy"
+        ],
+        description:
+            "개의 혈액에서 심장사상충 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "HEAL",
+        type: "RDT",
+        disease: "심장사상충 / 에를리키아 / 아나플라스마 / 리슈마니아",
+        target: "Heartworm / E. canis / Anaplasma / Leishmania",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "weight_loss",
+            "bleeding",
+            "nose_bleeding",
+            "joint_pain",
+            "skin_rash"
+        ],
+        description:
+            "개의 혈액에서 여러 주요 감염성 질환 관련 항원·항체를 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "E. canis Ab",
+        type: "RDT",
+        disease: "개 에를리키아증",
+        target: "Ehrlichia canis Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "bleeding",
+            "nose_bleeding",
+            "weight_loss"
+        ],
+        description:
+            "개의 혈액에서 E. canis 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "B. canis Ab",
+        type: "RDT",
+        disease: "개 브루셀라증",
+        target: "Brucella canis Antibody",
+        symptoms: [
+            "abortion",
+            "infertility",
+            "fever",
+            "lethargy"
+        ],
+        description:
+            "개의 혈액에서 B. canis 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Leishmania Ab",
+        type: "RDT",
+        disease: "개 리슈마니아증",
+        target: "Leishmania Antibody",
+        symptoms: [
+            "weight_loss",
+            "skin_rash",
+            "hair_loss",
+            "lethargy"
+        ],
+        description:
+            "개의 혈액에서 Leishmania 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Leptospira Ab",
+        type: "RDT",
+        disease: "렙토스피라증",
+        target: "Leptospira Antibody",
+        symptoms: [
+            "fever",
+            "vomiting",
+            "poor_appetite",
+            "jaundice",
+            "lethargy"
+        ],
+        description:
+            "개의 혈액에서 Leptospira 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CPV Ab",
+        type: "RDT",
+        disease: "개 파보바이러스 관련 항체",
+        target: "Canine Parvovirus Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite"
+        ],
+        description:
+            "개의 혈액에서 CPV 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CDV Ab",
+        type: "RDT",
+        disease: "개 디스템퍼 관련 항체",
+        target: "Canine Distemper Virus Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "cough",
+            "runny_nose"
+        ],
+        description:
+            "개의 혈액에서 CDV 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "CPV / CDV Ab",
+        type: "RDT",
+        disease: "파보바이러스 / 디스템퍼 관련 항체",
+        target: "CPV / CDV Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite"
+        ],
+        description:
+            "개의 혈액에서 CPV 및 CDV 항체를 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Canine IgE",
+        type: "RDT",
+        disease: "알레르기 관련 면역반응",
+        target: "Canine IgE",
+        symptoms: [
+            "itching",
+            "skin_rash",
+            "hair_loss",
+            "ear_inflammation"
+        ],
+        description:
+            "개의 혈액에서 IgE를 정성적으로 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "Canine Tg IgM/IgG",
+        type: "RDT",
+        disease: "개 톡소플라스마 감염 관련 항체",
+        target: "Toxoplasma IgM / IgG",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite",
+            "neurological",
+            "eye_problem"
+        ],
+        description:
+            "개의 혈액에서 톡소플라스마 관련 IgM/IgG를 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "dog",
+        name: "FIA cCRP",
+        type: "FIA",
+        disease: "염증반응 평가",
+        target: "Canine C-Reactive Protein",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite",
+            "weakness"
+        ],
+        description:
+            "개의 혈청 또는 혈장에서 C-reactive protein을 정량적으로 측정합니다.",
+        url: GENBODY_FIA
+    },
+
+
+    /* ===================== CAT ===================== */
+
+    {
+        animal: "cat",
+        name: "FPV Ag",
+        type: "RDT",
+        disease: "고양이 범백혈구감소증",
+        target: "Feline Panleukopenia Virus Antigen",
+        symptoms: [
+            "vomiting",
+            "diarrhea",
+            "poor_appetite",
+            "dehydration",
+            "fever",
+            "lethargy",
+            "weight_loss"
+        ],
+        description:
+            "고양이 분변에서 FPV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FPV Ab",
+        type: "RDT",
+        disease: "고양이 범백혈구감소증 관련 항체",
+        target: "Feline Panleukopenia Virus Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite"
+        ],
+        description:
+            "고양이 혈액에서 FPV 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FCoV Ag",
+        type: "RDT",
+        disease: "고양이 코로나바이러스 감염",
+        target: "Feline Coronavirus Antigen",
+        symptoms: [
+            "diarrhea",
+            "vomiting",
+            "poor_appetite",
+            "lethargy"
+        ],
+        description:
+            "고양이 분변에서 FCoV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FCoV Ab",
+        type: "RDT",
+        disease: "고양이 코로나바이러스 관련 항체",
+        target: "Feline Coronavirus Antibody",
+        symptoms: [
+            "diarrhea",
+            "vomiting",
+            "lethargy"
+        ],
+        description:
+            "고양이 혈액에서 FCoV 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FHV Ag",
+        type: "RDT",
+        disease: "고양이 허피스바이러스 감염",
+        target: "Feline Herpesvirus Antigen",
+        symptoms: [
+            "sneeze",
+            "runny_nose",
+            "eye_discharge",
+            "watery_eyes",
+            "fever",
+            "eye_problem"
+        ],
+        description:
+            "고양이 안구 또는 비강 분비물에서 FHV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FCV Ag",
+        type: "RDT",
+        disease: "고양이 칼리시바이러스 감염",
+        target: "Feline Calicivirus Antigen",
+        symptoms: [
+            "sneeze",
+            "runny_nose",
+            "oral_ulcer",
+            "drooling",
+            "fever",
+            "poor_appetite"
+        ],
+        description:
+            "고양이 안구 또는 비강 분비물에서 FCV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FHV / FCV Ag",
+        type: "RDT",
+        disease: "고양이 허피스 / 칼리시바이러스 감염",
+        target: "FHV / FCV Antigen",
+        symptoms: [
+            "sneeze",
+            "runny_nose",
+            "eye_discharge",
+            "oral_ulcer",
+            "drooling",
+            "fever"
+        ],
+        description:
+            "FHV 및 FCV 항원을 동시에 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FCV Ab",
+        type: "RDT",
+        disease: "고양이 칼리시바이러스 관련 항체",
+        target: "Feline Calicivirus Antibody",
+        symptoms: [
+            "fever",
+            "oral_ulcer",
+            "drooling",
+            "lethargy"
+        ],
+        description:
+            "고양이 혈액에서 칼리시바이러스 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FHV Ab",
+        type: "RDT",
+        disease: "고양이 허피스바이러스 관련 항체",
+        target: "Feline Herpesvirus Antibody",
+        symptoms: [
+            "sneeze",
+            "runny_nose",
+            "eye_discharge",
+            "watery_eyes"
+        ],
+        description:
+            "고양이 혈액에서 허피스바이러스 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FeLV Ag",
+        type: "RDT",
+        disease: "고양이 백혈병 바이러스 감염",
+        target: "Feline Leukemia Virus Antigen",
+        symptoms: [
+            "weight_loss",
+            "poor_appetite",
+            "anemia",
+            "recurrent_infection",
+            "lethargy"
+        ],
+        description:
+            "고양이 혈액에서 FeLV 항원을 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FIV Ab",
+        type: "RDT",
+        disease: "고양이 면역결핍 바이러스 감염",
+        target: "Feline Immunodeficiency Virus Antibody",
+        symptoms: [
+            "weight_loss",
+            "recurrent_infection",
+            "lymph_node",
+            "stomatitis",
+            "lethargy"
+        ],
+        description:
+            "고양이 혈액에서 FIV 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FeLV Ag / FIV Ab",
+        type: "RDT",
+        disease: "고양이 백혈병 / 면역결핍 바이러스 감염",
+        target: "FeLV Antigen / FIV Antibody",
+        symptoms: [
+            "weight_loss",
+            "anemia",
+            "recurrent_infection",
+            "stomatitis",
+            "lymph_node",
+            "lethargy"
+        ],
+        description:
+            "FeLV 항원과 FIV 항체를 동시에 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "Feline Tg IgM/IgG",
+        type: "RDT",
+        disease: "고양이 톡소플라스마 감염 관련 항체",
+        target: "Toxoplasma IgM / IgG",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite",
+            "neurological",
+            "eye_problem"
+        ],
+        description:
+            "고양이 혈액에서 톡소플라스마 관련 IgM/IgG를 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "Tg Ab",
+        type: "RDT",
+        disease: "톡소플라스마 감염 관련 항체",
+        target: "Toxoplasma Antibody",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite",
+            "neurological",
+            "eye_problem"
+        ],
+        description:
+            "개와 고양이 혈액에서 톡소플라스마 항체를 검출합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "D-Dimer",
+        type: "RDT",
+        disease: "혈전 형성 및 섬유소 용해 관련 상태",
+        target: "D-Dimer",
+        symptoms: [
+            "difficulty_breathing",
+            "weakness",
+            "lethargy"
+        ],
+        description:
+            "개와 고양이 혈액에서 D-Dimer를 정성적으로 확인합니다.",
+        url: GENBODY_RDT
+    },
+
+    {
+        animal: "cat",
+        name: "FIA fSAA",
+        type: "FIA",
+        disease: "염증반응 평가",
+        target: "Feline Serum Amyloid A",
+        symptoms: [
+            "fever",
+            "lethargy",
+            "poor_appetite",
+            "weakness"
+        ],
+        description:
+            "고양이 혈액 내 SAA를 정량적으로 측정합니다.",
+        url: GENBODY_FIA
+    }
+
+];
+
+
+/* =========================================================
+   현재 선택된 동물
+   ========================================================= */
+
+let selectedAnimal = null;
+
+
+/* =========================================================
+   동물 선택
+   ========================================================= */
+
+function selectAnimal(animal) {
+
+    selectedAnimal = animal;
+
+    document
+        .getElementById("dogBtn")
+        .classList
+        .remove("active");
+
+    document
+        .getElementById("catBtn")
+        .classList
+        .remove("active");
+
+    if (animal === "dog") {
+        document
+            .getElementById("dogBtn")
+            .classList
+            .add("active");
+    }
+
+    if (animal === "cat") {
+        document
+            .getElementById("catBtn")
+            .classList
+            .add("active");
+    }
+
+    renderSymptoms();
+
+    document
+        .getElementById("symptomSection")
+        .classList
+        .remove("hidden");
+
+    document
+        .getElementById("resultSection")
+        .classList
+        .add("hidden");
+
+    window.scrollTo({
+        top: document
+            .getElementById("symptomSection")
+            .offsetTop - 20,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   증상 표시
+   ========================================================= */
+
+function renderSymptoms() {
+
+    const container =
+        document.getElementById("symptomContainer");
+
+    container.innerHTML = "";
+
+    symptomGroups[selectedAnimal].forEach(group => {
+
+        const groupDiv =
+            document.createElement("div");
+
+        groupDiv.className = "symptom-group";
+
+        const title =
+            document.createElement("h3");
+
+        title.textContent = group.title;
+
+        groupDiv.appendChild(title);
+
+        const symptomsDiv =
+            document.createElement("div");
+
+        symptomsDiv.className = "symptoms";
+
+        group.symptoms.forEach(symptom => {
+
+            const label =
+                document.createElement("label");
+
+            label.className = "symptom";
+
+            label.innerHTML = `
+                <input
+                    type="checkbox"
+                    value="${symptom[0]}"
+                    data-name="${symptom[1]}"
+                >
+                <span>${symptom[1]}</span>
+            `;
+
+            symptomsDiv.appendChild(label);
+
+        });
+
+        groupDiv.appendChild(symptomsDiv);
+
+        container.appendChild(groupDiv);
+
+    });
+}
+
+
+/* =========================================================
+   선택된 증상 가져오기
+   ========================================================= */
+
+function getSelectedSymptoms() {
+
+    return [
+        ...document.querySelectorAll(
+            '#symptomContainer input[type="checkbox"]:checked'
+        )
+    ].map(input => ({
+        id: input.value,
+        name: input.dataset.name
+    }));
+
+}
+
+
+/* =========================================================
+   결과 표시
+   ========================================================= */
+
+function showResults() {
+
+    if (!selectedAnimal) {
+        alert("먼저 개 또는 고양이를 선택해주세요.");
+        return;
+    }
+
+    const selectedSymptoms =
+        getSelectedSymptoms();
+
+    if (selectedSymptoms.length === 0) {
+
+        alert("현재 나타나는 증상을 하나 이상 선택해주세요.");
+
+        return;
+    }
+
+
+    const selectedIds =
+        selectedSymptoms.map(item => item.id);
+
+
+    /*
+       제품별 증상 일치 개수 계산
+    */
+
+    const resultProducts =
+        products
+            .filter(product =>
+                product.animal === selectedAnimal
+            )
+            .map(product => {
+
+                const matches =
+                    product.symptoms.filter(symptom =>
+                        selectedIds.includes(symptom)
+                    );
+
+                return {
+                    ...product,
+                    matches: matches
+                };
+
+            })
+            .filter(product =>
+                product.matches.length > 0
+            )
+            .sort((a, b) =>
+                b.matches.length - a.matches.length
+            );
+
+
+    renderResults(
+        selectedSymptoms,
+        resultProducts
+    );
+
+
+    document
+        .getElementById("resultSection")
+        .classList
+        .remove("hidden");
+
+    window.scrollTo({
+        top: document
+            .getElementById("resultSection")
+            .offsetTop - 20,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   결과 카드 생성
+   ========================================================= */
+
+function renderResults(
+    selectedSymptoms,
+    resultProducts
+) {
+
+    const container =
+        document.getElementById("resultContainer");
+
+    container.innerHTML = "";
+
+
+    /*
+       선택 증상 표시
+    */
+
+    const summary =
+        document.createElement("div");
+
+    summary.className =
+        "result-summary";
+
+    summary.innerHTML = `
+        <div>
+            <strong>선택한 증상</strong>
+        </div>
+
+        <div style="margin-top:8px;">
+            ${selectedSymptoms
+                .map(item => `• ${item.name}`)
+                .join(" ")}
+        </div>
+
+        <div style="margin-top:10px;">
+            관련 제품
+            <span class="result-count">
+                ${resultProducts.length}개
+            </span>
+        </div>
+    `;
+
+    container.appendChild(summary);
+
+
+    /*
+       제품 결과가 없는 경우
+    */
+
+    if (resultProducts.length === 0) {
+
+        const noResult =
+            document.createElement("div");
+
+        noResult.className =
+            "no-result";
+
+        noResult.innerHTML = `
+            선택한 증상과 직접적으로 연결된
+            GenBody 제품을 찾지 못했습니다.
+            <br><br>
+            증상을 추가로 선택하거나
+            수의사의 상담을 권장합니다.
+        `;
+
+        container.appendChild(noResult);
+
+        return;
+    }
+
+
+    /*
+       제품 카드
+    */
+
+    resultProducts.forEach(product => {
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "product-card";
+
+
+        const badgeClass =
+            product.type === "FIA"
+                ? "badge-fia"
+                : "badge-rdt";
+
+
+        const matchedNames =
+            selectedSymptoms
+                .filter(item =>
+                    product.matches.includes(item.id)
+                )
+                .map(item => item.name);
+
+
+        card.innerHTML = `
+
+            <div class="product-header">
+
+                <div>
+
+                    <div class="product-name">
+
+                        ${product.name}
+
+                        <span class="
+                            badge
+                            ${badgeClass}
+                        ">
+                            ${product.type}
+                        </span>
+
+                    </div>
+
+                    <div class="disease">
+                        ${product.disease}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="description">
+
+                <strong>검출 대상</strong> :
+                ${product.target}
+
+            </div>
+
+
+            <div class="description">
+
+                ${product.description}
+
+            </div>
+
+
+            <div class="match">
+
+                선택한 증상 중
+
+                <strong>
+                    ${matchedNames.join(", ")}
+                </strong>
+
+                과 관련된 제품입니다.
+
+            </div>
+
+
+            <a
+                class="product-link"
+                href="${product.url}"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                GenBody 제품 상세 보기 →
+
+            </a>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   증상 초기화
+   ========================================================= */
+
+function resetSymptoms() {
+
+    const checkboxes =
+        document.querySelectorAll(
+            '#symptomContainer input[type="checkbox"]'
+        );
+
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+
+    document
+        .getElementById("resultSection")
+        .classList
+        .add("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
